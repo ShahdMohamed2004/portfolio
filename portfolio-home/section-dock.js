@@ -1,36 +1,26 @@
 (() => {
   'use strict';
-  const dock = document.querySelector('.section-dock');
-  if (!dock) return;
-  const links = [...dock.querySelectorAll('[data-dock-section]')];
-  const glider = document.createElement('span');
-  glider.className = 'section-dock-glider';
-  glider.setAttribute('aria-hidden', 'true');
-  dock.appendChild(glider);
-  const sections = links.map(link => document.getElementById(link.dataset.dockSection)).filter(Boolean);
-  const setActive = id => {
-    links.forEach(link => {
-      const active = link.dataset.dockSection === id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    const active = links.find(link => link.dataset.dockSection === id);
-    if (active) {
-      const dockRect = dock.getBoundingClientRect();
-      const rect = active.getBoundingClientRect();
-      glider.style.width = `${rect.width}px`;
-      glider.style.transform = `translateX(${rect.left - dockRect.left}px)`;
-    }
-  };
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visible) setActive(visible.target.id);
-  }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, .25, .6, 1] });
-  sections.forEach(section => observer.observe(section));
-  window.addEventListener('resize', () => {
-    const active = links.find(link => link.classList.contains('is-active'));
-    if (active) setActive(active.dataset.dockSection);
-  }, { passive: true });
-  setActive('home');
+  const sections = [...document.querySelectorAll('main > section')];
+  if (sections.length < 2) return;
+
+  const copy = [
+    ['01', 'Teaching with intention', 'Learning by design'],
+    ['02', 'Clear ideas, human impact', 'Visual stories for learning'],
+    ['03', 'From research to practice', 'Curiosity becomes craft'],
+    ['04', 'Language, made visible', 'Small details, real progress'],
+    ['05', 'Designing the next lesson', 'Teaching to see, learning to be']
+  ];
+
+  const makeItem = ([number, first, second]) => `
+    <span class="section-marquee-item"><strong>${number}</strong><span>${first}</span><i aria-hidden="true"></i><span>${second}</span></span>`;
+
+  sections.slice(0, -1).forEach((section, index) => {
+    const marquee = document.createElement('div');
+    const words = copy[index % copy.length];
+    marquee.className = 'section-marquee';
+    marquee.setAttribute('aria-hidden', 'true');
+    const group = `${makeItem(words)}${makeItem(words)}${makeItem(words)}`;
+    marquee.innerHTML = `<div class="section-marquee-track"><div class="section-marquee-group">${group}</div><div class="section-marquee-group">${group}</div></div>`;
+    section.insertAdjacentElement('afterend', marquee);
+  });
 })();
