@@ -1,4 +1,4 @@
-/* Desktop-only infinite glass marquees separating the portfolio sections. */
+/* Desktop-only seamless glass marquees separating the portfolio sections. */
 .section-marquee {
   position: relative;
   z-index: 4;
@@ -16,6 +16,7 @@
     0 16px 40px rgba(4, 18, 15, .2);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
+  contain: layout paint;
 }
 
 .section-marquee::before,
@@ -39,17 +40,19 @@
   background: linear-gradient(270deg, rgba(15, 32, 29, .92), transparent);
 }
 
+/* Two pixel-identical groups. The animation travels exactly one group: -50% of the track. */
 .section-marquee-track {
   display: flex;
   width: max-content;
-  animation: portfolio-marquee 28s linear infinite;
+  min-width: max-content;
+  animation: portfolio-marquee 42s linear infinite;
   will-change: transform;
 }
 
 .section-marquee-group {
   display: flex;
   align-items: center;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   min-height: 44px;
   padding: 0 1.3rem;
 }
@@ -59,7 +62,7 @@
   align-items: center;
   gap: .8rem;
   padding: 0 1.25rem;
-  color: rgba(239, 234, 216, .72);
+  color: rgba(239, 234, 216, .74);
   font: 500 11px/1 'Space Grotesk', system-ui, sans-serif;
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -67,7 +70,7 @@
 }
 
 .section-marquee-item strong {
-  color: rgba(231, 184, 78, .9);
+  color: rgba(231, 184, 78, .92);
   font: 500 10px/1 'IBM Plex Mono', monospace;
   letter-spacing: .08em;
 }
@@ -76,13 +79,14 @@
   display: inline-block;
   width: 5px;
   height: 5px;
-  border: 1px solid rgba(231, 184, 78, .85);
+  border: 1px solid rgba(231, 184, 78, .88);
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(231, 184, 78, .55);
 }
 
 @keyframes portfolio-marquee {
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @media (max-width: 767px) {
@@ -90,5 +94,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section-marquee-track { animation: none; }
+  .section-marquee-track { animation: none; transform: none; }
 }
