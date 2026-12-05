@@ -53,5 +53,5 @@
 .section-dock a:hover, .section-dock a:focus-visible { color: var(--chalk, #efeAd8); background: rgba(255,255,255,.09); border-color: rgba(239,234,216,.18); transform: translateY(-2px); outline: none; }
 .section-dock a.is-active { color: #152825; background: var(--yellow, #e7b84e); border-color: rgba(255,255,255,.55); box-shadow: 0 5px 18px rgba(231,184,78,.25); }
 .section-dock a.is-active span { color: rgba(21,40,37,.62); }
-@media (max-width: 1100px) { .section-dock { display: none; } }
+@media (max-width: 767px) { .section-dock { display: none; } }
 @media (prefers-reduced-motion: reduce) { .section-dock a { transition: none; } }
