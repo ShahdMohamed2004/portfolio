@@ -28,7 +28,7 @@
         </section>
 
         <section class="choice-grid" aria-label="Choose portfolio experience">
-          <a class="choice desktop" href="./desktop/" aria-label="Open the desktop portfolio experience">
+          <a class="choice desktop" href="./portfolio-home/?view=desktop" aria-label="Open the desktop portfolio experience">
             <span class="choice-top">
               <span class="device-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.7" /><path d="M8 20h8M12 16v4" /></svg>
@@ -39,7 +39,7 @@
             <span class="choice-bottom"><span class="choice-hint">Open experience</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" /></svg></span></span>
           </a>
 
-          <a class="choice mobile" href="./mobile/" aria-label="Open the mobile portfolio experience">
+          <a class="choice mobile" href="./portfolio-home/?view=mobile" aria-label="Open the mobile portfolio experience">
             <span class="choice-top">
               <span class="device-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2" /><path d="M10.5 5.7h3M11 18.4h2" /></svg>
@@ -57,6 +57,12 @@
         <a href="./portfolio-home/">View portfolio home</a>
       </footer>
     </div>
+    <div class="gateway-loading" id="gatewayLoading" aria-hidden="true">
+      <div class="gateway-loading-card" role="status" aria-live="polite">
+        <span class="gateway-loading-label">Opening your view</span>
+        <span class="gateway-loading-track"><span></span></span>
+      </div>
+    </div>
     <script>
       const body = document.body;
       window.addEventListener('pointermove', (event) => {
@@ -64,6 +70,17 @@
         body.style.setProperty('--my', `${event.clientY}px`);
       }, { passive: true });
       document.querySelectorAll('.choice').forEach((card) => {
+        card.addEventListener('click', (event) => {
+          if (event.defaultPrevented || event.button > 0) return;
+          const loading = document.getElementById('gatewayLoading');
+          if (!loading || document.body.classList.contains('is-navigating')) return;
+          event.preventDefault();
+          document.body.classList.add('is-navigating');
+          loading.setAttribute('aria-hidden', 'false');
+          requestAnimationFrame(() => {
+            window.location.assign(card.href);
+          });
+        });
         card.addEventListener('pointermove', (event) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--card-x', `${event.clientX - rect.left}px`);

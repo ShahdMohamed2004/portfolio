@@ -129,3 +129,68 @@ h1 em, .choice-title em { color: var(--rose); font-style: italic; }
 @media (prefers-reduced-motion: reduce){
   .choice:active{transform:none;}
 }
+
+
+/* Direct gateway transition: the route opens immediately, with a brief calm loading cue only while navigation begins. */
+.gateway-loading {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(13, 8, 11, .58);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .24s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.gateway-loading-card {
+  width: min(300px, 100%);
+  padding: 18px 20px 19px;
+  border: 1px solid rgba(232, 187, 196, .28);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(50, 22, 31, .88), rgba(22, 13, 18, .94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 22px 60px rgba(0,0,0,.32);
+  transform: translateY(8px) scale(.98);
+  transition: transform .32s cubic-bezier(.22,1,.36,1);
+}
+.gateway-loading-label {
+  display: block;
+  color: var(--cream);
+  font: 500 .72rem 'DM Mono', monospace;
+  letter-spacing: .1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.gateway-loading-track {
+  display: block;
+  position: relative;
+  height: 5px;
+  margin-top: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(232,187,196,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+}
+.gateway-loading-track span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b97835, #f0d28e 48%, #b97835);
+  box-shadow: 0 0 14px rgba(240,210,142,.75);
+  animation: gatewayLoadingSweep 1.05s ease-in-out infinite;
+}
+body.is-navigating .gateway-loading { opacity: 1; }
+body.is-navigating .gateway-loading-card { transform: translateY(0) scale(1); }
+@keyframes gatewayLoadingSweep {
+  0% { transform: translateX(-125%); }
+  100% { transform: translateX(330%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gateway-loading { transition: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .gateway-loading-card { transition: none; transform: none; }
+  .gateway-loading-track span { animation: none; width: 100%; }
+}
