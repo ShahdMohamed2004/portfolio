@@ -99,6 +99,7 @@
   <link rel="stylesheet" href="styles.bundle.css?v=3.3.0">
   <link rel="stylesheet" href="visual-refresh.css?v=1.0.7">
   <link rel="stylesheet" href="section-dock.css?v=3.1.0">
+  <link rel="stylesheet" href="portfolio-enhancements.css?v=1.0.0">
 <style>
   :root{
     --ink:#152825;
@@ -2983,6 +2984,7 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
     <div class="nav-links" id="navLinks">
       <a href="#about" data-nav="about">About</a>
       <a href="#teaching" data-nav="teaching">Teaching</a>
+      <a href="#snapshot" data-nav="snapshot">Snapshot</a>
       <a href="#work" data-nav="work">Work</a>
       <a href="#experience" data-nav="experience">Experience</a>
       <a href="#credentials" data-nav="credentials">Credentials</a>
@@ -3016,6 +3018,7 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
   <button class="mobile-menu-close" id="mobileMenuClose" type="button" aria-label="Close menu"><svg class="mobile-menu-close-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 6 12 12M18 6 6 18"/></svg><span id="mobileMenuCloseLabel">Close menu</span></button>
   <a href="#about" data-nav="about"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5"/></svg><span>About</span></a>
   <a href="#teaching" data-nav="teaching"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m3 8 9-4 9 4-9 4-9-4Z"/><path d="M7 10.2V14c2.8 2.2 7.2 2.2 10 0v-3.8M21 9v5"/></svg><span>Teaching</span></a>
+  <a href="#snapshot" data-nav="snapshot"><span>Snapshot</span></a>
   <a href="#work" data-nav="work"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3.5 11.5h17M10 11.5v1.8h4v-1.8"/></svg><span>Work</span></a>
   <a href="#experience" data-nav="experience"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m12 3 .9 2.8L16 7l-3.1 1.2L12 11l-.9-2.8L8 7l3.1-1.2L12 3ZM19 12l.6 1.8 1.9.7-1.9.7L19 17l-.6-1.8-1.9-.7 1.9-.7L19 12ZM6 14l.7 2.3L9 17l-2.3.7L6 20l-.7-2.3L3 17l2.3-.7L6 14Z"/></svg><span>Experience</span></a>
   <a href="#credentials" data-nav="credentials"><svg class="mobile-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="8.5" r="4.5"/><path d="m9.5 12.2-1 7.2 3.5-2 3.5 2-1-7.2"/></svg><span>Credentials</span></a>
@@ -3118,6 +3121,21 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
       <h2>How I teach</h2>
     </div>
     <div class="grid-4" id="howITeachGrid"></div>
+  </section>
+
+  <!-- TEACHING SNAPSHOT -->
+  <section id="snapshot">
+    <div class="section-head reveal">
+      <span class="section-tag">at a glance</span>
+      <h2>Teaching snapshot</h2>
+      <p class="section-lead">A concise view of the areas, learners, and formats behind my work.</p>
+    </div>
+    <div class="teaching-snapshot reveal" role="list" aria-label="Teaching snapshot">
+      <div class="snapshot-item" role="listitem"><span class="snapshot-label">Focus</span><span class="snapshot-value">TEFL · English teaching</span></div>
+      <div class="snapshot-item" role="listitem"><span class="snapshot-label">Design</span><span class="snapshot-value">Lessons · assessment · resources</span></div>
+      <div class="snapshot-item" role="listitem"><span class="snapshot-label">Learners</span><span class="snapshot-value">Children · school · university</span></div>
+      <div class="snapshot-item" role="listitem"><span class="snapshot-label">Tools</span><span class="snapshot-value">Visual materials · digital learning</span></div>
+    </div>
   </section>
 
   <!-- SELECTED WORK -->
@@ -3353,10 +3371,11 @@ const SITE = {
   ],
 
   howITeach: [
-    { num: "01", title: "Clear", desc: "Breaking complex language concepts into manageable steps." },
-    { num: "02", title: "Visual", desc: "Using visual support to connect form, meaning, and use." },
-    { num: "03", title: "Active", desc: "Giving learners opportunities to practise, apply, and communicate." },
-    { num: "04", title: "Evidence-based", desc: "Using assessment and feedback to monitor learning." }
+    { num: "01", title: "Understand learners", desc: "Start with learners’ level, context, and needs before choosing a method.", proof: "Classroom practice" },
+    { num: "02", title: "Set clear outcomes", desc: "Turn a broad language goal into an observable outcome learners can work toward.", proof: "Lesson planning" },
+    { num: "03", title: "Design meaningful practice", desc: "Use visuals, guided practice, and communicative tasks to connect form, meaning, and use.", proof: "Visual Timeline Grammar Framework" },
+    { num: "04", title: "Teach and assess", desc: "Teach actively, then use tasks, feedback, and assessment to make learning visible.", proof: "Digital English Proficiency Test" },
+    { num: "05", title: "Reflect and improve", desc: "Review evidence from the classroom and refine the next learning experience.", proof: "Research-informed practice" }
   ],
 
   projects: [
@@ -3367,6 +3386,9 @@ const SITE = {
       title: "Visual Timeline Grammar Framework",
       badges: ["Research paper", "PDF"],
       description: "A visual instructional design project exploring how timeline-based representations can make complex grammar concepts clearer and more accessible, informed by classroom practice and evidence.",
+      challenge: "Grammar timelines can feel abstract when learners only meet rules as isolated forms.",
+      approach: "Translate tense relationships into a visual timeline, then connect the representation to classroom explanation and practice.",
+      outcome: "87% of students reported more active participation when timelines were used.",
       stat: "Selected finding: 87% of students reported more active participation when timelines were used.",
       role: "Visual instructional design, grammar instruction, and evidence",
       tools: "Visual materials, lesson design, and research evidence",
@@ -3382,6 +3404,9 @@ const SITE = {
       title: "Digital English Proficiency Test",
       badges: ["Interactive web app"],
       description: "A self-developed digital English proficiency assessment platform covering Reading, Listening, Writing, and Speaking. The work included assessment structure, test sections, digital implementation, user interaction, practical testing, troubleshooting, and AI-supported development.",
+      challenge: "A multi-skill assessment needs a clear structure and a usable digital flow.",
+      approach: "Organise four skill sections, build the interaction flow, test the experience, and troubleshoot the implementation.",
+      outcome: "A working digital assessment concept covering Reading, Listening, Writing, and Speaking.",
       stat: "",
       role: "Assessment design, digital implementation, testing, and AI-supported development",
       tools: "HTML, CSS, JavaScript, and digital assessment tools",
@@ -3396,6 +3421,9 @@ const SITE = {
       title: "Magazine Design",
       badges: ["Magazine spread", "PDF"],
       description: "An editorial layout project applying visual hierarchy and typography principles to a full magazine spread, showcasing the same design instincts that shape the instructional materials above.",
+      challenge: "A dense editorial page needs hierarchy before it can feel readable.",
+      approach: "Use layout, typography, and visual rhythm to guide attention across a complete spread.",
+      outcome: "A finished magazine spread demonstrating transferable visual communication skills.",
       stat: "",
       role: "Layout and visual design",
       tools: "",
@@ -3578,10 +3606,11 @@ const SITE_AR = {
   ],
 
   howITeach: [
-    { num: "01", title: "واضح", desc: "تفكيك المفاهيم اللغوية المعقّدة إلى خطوات يسهل استيعابها." },
-    { num: "02", title: "بصري", desc: "استخدام الدعم البصري لربط الشكل بالمعنى والاستخدام." },
-    { num: "03", title: "فعّال", desc: "منح المتعلمين فرصًا للتدرّب والتطبيق والتواصل." },
-    { num: "04", title: "قائم على الأدلة", desc: "استخدام التقييم والتغذية الراجعة لمتابعة التعلّم." }
+    { num: "01", title: "فهم المتعلمين", desc: "أبدأ بمستوى المتعلمين وسياقهم واحتياجاتهم قبل اختيار الطريقة.", proof: "الممارسة الصفية" },
+    { num: "02", title: "تحديد نتائج واضحة", desc: "أحوّل الهدف اللغوي العام إلى نتيجة يمكن ملاحظتها والعمل عليها.", proof: "تخطيط الدروس" },
+    { num: "03", title: "تصميم تدريب هادف", desc: "أستخدم الدعم البصري والتدريب الموجّه والمهام التواصلية لربط الشكل بالمعنى والاستخدام.", proof: "إطار الأزمنة البصري" },
+    { num: "04", title: "التدريس والتقييم", desc: "أدرّس بفاعلية ثم أستخدم المهام والتغذية الراجعة والتقييم لجعل التعلم مرئيًا.", proof: "اختبار الكفاءة الرقمي" },
+    { num: "05", title: "التأمل والتحسين", desc: "أراجع أدلة التعلم من الفصل وأطوّر تجربة التعلم التالية.", proof: "ممارسة مستندة إلى البحث" }
   ],
 
   projects: [
@@ -3864,9 +3893,9 @@ const SITE_AR = {
     `).join('');
 
     // How I teach
-      document.getElementById('howITeachGrid').innerHTML = data.howITeach.map(item => `
-      <details class="accordion-card reveal-item"><summary class="expandable-summary" aria-controls="how-i-teach-${escapeHtml(item.num)}" aria-expanded="false"><span class="num">${escapeHtml(item.num)}</span>${escapeHtml(item.title)}</summary><div class="accordion-body" id="how-i-teach-${escapeHtml(item.num)}"><p>${escapeHtml(item.desc)}</p></div></details>
-    `).join('');
+      document.getElementById('howITeachGrid').innerHTML = `<div class="approach-steps">${data.howITeach.map(item => `
+      <article class="approach-step reveal-item"><span class="approach-step-number">${escapeHtml(item.num)}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p><small class="approach-proof">${escapeHtml(item.proof || '')}</small></article>
+    `).join('')}</div>`;
     document.querySelectorAll('#whatIDoGrid > details').forEach((details, index) => { details.open = openWhatIndexes.includes(index); });
     document.querySelectorAll('#howITeachGrid > details').forEach((details, index) => { details.open = openHowIndexes.includes(index); });
 
@@ -3901,11 +3930,13 @@ const SITE_AR = {
                     <span class="section-tag">${lang === 'ar' ? 'مشروع التخرج' : 'Graduation project'}</span>
                     <h3 id="graduationCaseTitle">${escapeHtml(p.title)}</h3>
                     <p class="project-description">${escapeHtml(p.description)}</p>
-                    <dl class="project-facts">
-                      <div><dt>${lang === 'ar' ? 'الدور' : 'Role'}</dt><dd>${escapeHtml(p.role)}</dd></div>
-                      ${p.tools ? `<div><dt>${lang === 'ar' ? 'الأدوات' : 'Tools'}</dt><dd>${escapeHtml(p.tools)}</dd></div>` : ''}
+                    <dl class="case-study-grid">
+                      <div class="case-study-cell"><dt>${lang === 'ar' ? 'التحدي' : 'Challenge'}</dt><dd>${escapeHtml(p.challenge || '')}</dd></div>
+                      <div class="case-study-cell"><dt>${lang === 'ar' ? 'النهج' : 'Approach'}</dt><dd>${escapeHtml(p.approach || '')}</dd></div>
+                      <div class="case-study-cell"><dt>${lang === 'ar' ? 'الدور والأدوات' : 'Role & tools'}</dt><dd>${escapeHtml([p.role, p.tools].filter(Boolean).join(' · '))}</dd></div>
+                      <div class="case-study-cell"><dt>${lang === 'ar' ? 'النتيجة' : 'Outcome'}</dt><dd>${escapeHtml(p.outcome || '')}</dd></div>
                     </dl>
-                    ${p.stat ? `<div class="project-finding"><strong>${lang === 'ar' ? 'نتيجة موثقة' : 'Documented finding'}</strong><span>${escapeHtml(p.stat)}</span></div>` : ''}
+                    ${p.stat ? `<div class="case-study-evidence"><strong>${lang === 'ar' ? 'دليل' : 'Evidence'}</strong><span>${escapeHtml(p.stat)}</span></div>` : ''}
                     <div class="proj-links">${p.links.map(projectLink).join('')}</div>
             <div class="ownership-note">${lang === 'ar' ? 'عمل أصلي بواسطة شهد محمد.' : 'Original work by Shahd Mohamed.'}</div>
                   </div>
@@ -3913,10 +3944,14 @@ const SITE_AR = {
               </div>
             </div>` : `
             ${p.video && safeEmbedUrl(p.video) ? `<div class="teaching-video" aria-label="${lang === 'ar' ? 'فيديو العرض التدريسي' : 'Teaching demonstration video'}"><iframe src="${safeEmbedUrl(p.video)}" title="${lang === 'ar' ? 'فيديو العرض التدريسي' : 'Teaching Demonstration video'}" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen" allowfullscreen></iframe></div>` : ''}
-            ${p.stat ? `<div class="stat-line">${escapeHtml(p.stat)}</div>` : ''}
             <p>${escapeHtml(p.description)}</p>
-            ${p.role ? `<div class="meta-row"><span class="meta-label">${lang === 'ar' ? 'الدور' : 'Role'}</span>${escapeHtml(p.role)}</div>` : ''}
-            ${p.tools ? `<div class="meta-row"><span class="meta-label">${lang === 'ar' ? 'الأدوات' : 'Tools'}</span>${escapeHtml(p.tools)}</div>` : ''}
+            <dl class="case-study-grid">
+              <div class="case-study-cell"><dt>${lang === 'ar' ? 'التحدي' : 'Challenge'}</dt><dd>${escapeHtml(p.challenge || 'A focused learning or communication problem addressed through the project.')}</dd></div>
+              <div class="case-study-cell"><dt>${lang === 'ar' ? 'النهج' : 'Approach'}</dt><dd>${escapeHtml(p.approach || p.role || 'Structured design, practice, and review.')}</dd></div>
+              <div class="case-study-cell"><dt>${lang === 'ar' ? 'الدور والأدوات' : 'Role & tools'}</dt><dd>${escapeHtml([p.role, p.tools].filter(Boolean).join(' · ') || 'Design and implementation')}</dd></div>
+              <div class="case-study-cell"><dt>${lang === 'ar' ? 'النتيجة' : 'Outcome'}</dt><dd>${escapeHtml(p.outcome || 'A completed original work sample available through the project link.')}</dd></div>
+            </dl>
+            ${p.stat ? `<div class="case-study-evidence"><strong>${lang === 'ar' ? 'دليل' : 'Evidence'}</strong><span>${escapeHtml(p.stat)}</span></div>` : ''}
             <div class="proj-links">${p.links.map(projectLink).join('')}</div>
             <div class="ownership-note">${lang === 'ar' ? 'عمل أصلي بواسطة شهد محمد.' : 'Original work by Shahd Mohamed.'}</div>`}
           </div>
@@ -4102,7 +4137,7 @@ const SITE_AR = {
 
   // Static UI text (nav, section headers, buttons) — not part of SITE/SITE_AR
   const NAV_LABELS = {
-    about: ["About", "نبذة عني"], teaching: ["Teaching", "طريقة تدريسي"],
+    about: ["About", "نبذة عني"], teaching: ["Teaching", "طريقة تدريسي"], snapshot: ["Snapshot", "لمحة سريعة"],
     work: ["Work", "أعمالي"], experience: ["Experience", "خبرتي"],
     credentials: ["Credentials", "المؤهلات"], contact: ["Contact", "تواصل"]
   };
@@ -4128,6 +4163,7 @@ const SITE_AR = {
     about: { tag: ["About", "نبذة عني"], heading: ["About", "نبذة عني"] },
     "what-i-do": { tag: ["day to day", "يوميًا"], heading: ["What I do", "ماذا أفعل"] },
     teaching: { tag: ["approach", "المنهجية"], heading: ["How I teach", "طريقة تدريسي"] },
+    snapshot: { tag: ["at a glance", "لمحة سريعة"], heading: ["Teaching snapshot", "لمحة عن التدريس"], lead: ["A concise view of the areas, learners, and formats behind my work.", "نظرة مختصرة على المجالات والمتعلمين والصيغ التي تقف وراء عملي."] },
     work: { tag: ["what I build", "ما أبنيه"], heading: ["Selected work", "أعمال مختارة"] },
     materials: { tag: ["evidence", "دليل"], heading: ["Teaching materials", "المواد التعليمية"],
       lead: ["Certificates, feedback, CV, research, videos, and project files, organised in Drive folders.", "شهادات، وتغذية راجعة، وسيرة ذاتية، وأبحاث، وفيديوهات، وملفات مشاريع، منظَّمة في مجلدات على Drive."] },
