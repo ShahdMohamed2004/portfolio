@@ -106,3 +106,27 @@ html[data-theme="light"] .case-study-evidence{background:rgba(197,155,76,.1);}
   .approach-step{transition:none;}
   .approach-step:hover{transform:none;}
 }
+
+/* Final focus pass: fewer competing elements, faster scanning. */
+@media (min-width: 768px){
+  main > section:not(#home){padding-block: clamp(60px, 6vw, 86px) !important;}
+}
+@media (max-width: 767px){
+  main > section:not(#home){padding-block: clamp(46px, 9vw, 66px) !important;}
+  #home .tense-diagram{opacity:.82;}
+}
+#snapshot{padding-block: clamp(28px, 4vw, 48px) !important;}
+#snapshot .section-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:4px;}
+#snapshot .section-head .section-tag{margin:0;}
+#snapshot .section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);}
+#snapshot .section-lead{width:100%;margin:2px 0 0;}
+#snapshot .teaching-snapshot{margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+#snapshot .snapshot-item{padding:12px 14px;border-top:1px solid var(--line-strong);}
+#snapshot .snapshot-label{font-size:.62rem;margin-bottom:4px;}
+#snapshot .snapshot-value{font-size:.88rem;}
+#work #workSpine > .entry:nth-child(n+4) .project-details{opacity:.88;}
+#work #workSpine > .entry:nth-child(n+4) .entry-flag{font-size:.64rem;}
+#work .project-summary::after{content:'View case study  ↗';display:block;margin-top:8px;color:var(--yellow);font-size:.72rem;letter-spacing:.04em;opacity:.8;}
+#work .project-details[open] > .project-summary::after{content:'Close case study  ↗';}
+@media (max-width: 980px){#snapshot .teaching-snapshot{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width: 620px){#snapshot .teaching-snapshot{grid-template-columns:1fr;gap:0;}#snapshot .snapshot-item{display:flex;justify-content:space-between;gap:14px;align-items:baseline;}#snapshot .snapshot-value{text-align:end;}#work .project-summary::after{margin-top:6px;}}
