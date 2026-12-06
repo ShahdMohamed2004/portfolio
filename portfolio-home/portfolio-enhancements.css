@@ -1,3 +1,135 @@
+/* Editorial portfolio refinement — 2026
+   Kept separate so the existing visual system remains easy to maintain. */
+
+:root{
+  --editorial-max: 1180px;
+  --editorial-card: rgba(239,234,216,.055);
+  --editorial-card-border: rgba(239,234,216,.16);
+}
+
+/* Keep the first screen purposeful on smaller devices. */
+@media (max-width: 767px){
+  #main-content{padding-inline: clamp(16px, 5vw, 24px);}
+  #home.hero.shahd-badge-hero{
+    min-height: auto !important;
+    padding-block-start: clamp(108px, 18vw, 142px) !important;
+    padding-block-end: clamp(38px, 9vw, 72px) !important;
+  }
+  #home.hero.shahd-badge-hero > shahd-lanyard{height: min(400px, 106vw);}
+  #home .tense-diagram{margin-top: clamp(18px, 5vw, 32px);}
+  main > section:not(#home){padding-block: clamp(58px, 12vw, 92px) !important;}
+  #about .about-card{margin-top: 22px;}
+  #work .work-toolbar{margin-top: 22px;}
+  #work .work-count{width:100%; margin-top: 4px;}
+}
+
+/* Make the case-study content scannable instead of paragraph-heavy. */
+.case-study-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:22px 0 24px;
+}
+.case-study-cell{
+  min-width:0;
+  padding:14px 16px;
+  border:1px solid var(--editorial-card-border);
+  border-radius:12px;
+  background:var(--editorial-card);
+}
+.case-study-cell dt{
+  margin-bottom:6px;
+  color:var(--yellow);
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.case-study-cell dd{margin:0;color:var(--chalk-dim);line-height:1.65;}
+.case-study-evidence{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:0 0 20px;
+  padding:14px 16px;
+  border-inline-start:2px solid var(--yellow);
+  background:rgba(231,184,78,.055);
+  color:var(--chalk-dim);
+}
+.case-study-evidence strong{color:var(--chalk);white-space:nowrap;}
+
+/* Five-step teaching approach: visible structure, quiet interaction. */
+.approach-steps{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin-top:24px;
+}
+.approach-step{
+  position:relative;
+  min-height:150px;
+  padding:18px 16px;
+  border:1px solid var(--editorial-card-border);
+  border-radius:14px;
+  background:var(--editorial-card);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.approach-step:hover{transform:translateY(-3px);border-color:rgba(231,184,78,.5);background:rgba(231,184,78,.07);}
+.approach-step-number{display:block;color:var(--yellow);font-size:.72rem;letter-spacing:.12em;margin-bottom:26px;}
+.approach-step h3{font-family:var(--font-display);font-size:1.06rem;line-height:1.2;margin-bottom:8px;}
+.approach-step p{font-size:.86rem;color:var(--chalk-dim);line-height:1.55;}
+.approach-proof{display:block;margin-top:10px;color:var(--muted);font-size:.74rem;}
+
+/* Compact, factual snapshot — no unverified numbers. */
+.teaching-snapshot{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.snapshot-item{padding:16px;border-top:1px solid var(--line-strong);}
+.snapshot-label{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px;}
+.snapshot-value{display:block;color:var(--chalk);font-size:.98rem;line-height:1.4;}
+
+@media (max-width: 980px){
+  .approach-steps{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .teaching-snapshot{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width: 620px){
+  .case-study-grid,.approach-steps,.teaching-snapshot{grid-template-columns:1fr;}
+  .approach-step{min-height:0;padding:16px;}
+  .approach-step-number{margin-bottom:14px;}
+  .case-study-evidence{display:block;}
+  .case-study-evidence strong{display:block;margin-bottom:5px;}
+}
+html[data-theme="light"] .case-study-cell,
+html[data-theme="light"] .approach-step{background:rgba(255,255,255,.66);border-color:rgba(13,26,21,.14);}
+html[data-theme="light"] .case-study-cell dd,
+html[data-theme="light"] .approach-step p{color:#52635a;}
+html[data-theme="light"] .case-study-evidence{background:rgba(197,155,76,.1);}
+@media (prefers-reduced-motion: reduce){
+  .approach-step{transition:none;}
+  .approach-step:hover{transform:none;}
+}
+
+/* Final focus pass: fewer competing elements, faster scanning. */
+@media (min-width: 768px){
+  main > section:not(#home){padding-block: clamp(60px, 6vw, 86px) !important;}
+}
+@media (max-width: 767px){
+  main > section:not(#home){padding-block: clamp(46px, 9vw, 66px) !important;}
+  #home .tense-diagram{opacity:.82;}
+}
+#snapshot{padding-block: clamp(28px, 4vw, 48px) !important;}
+#snapshot .section-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:4px;}
+#snapshot .section-head .section-tag{margin:0;}
+#snapshot .section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);}
+#snapshot .section-lead{width:100%;margin:2px 0 0;}
+#snapshot .teaching-snapshot{margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+#snapshot .snapshot-item{padding:12px 14px;border-top:1px solid var(--line-strong);}
+#snapshot .snapshot-label{font-size:.62rem;margin-bottom:4px;}
+#snapshot .snapshot-value{font-size:.88rem;}
+#work #workSpine > .entry:nth-child(n+4) .project-details{opacity:.88;}
+#work #workSpine > .entry:nth-child(n+4) .entry-flag{font-size:.64rem;}
+#work .project-summary::after{content:'View case study  ↗';display:block;margin-top:8px;color:var(--yellow);font-size:.72rem;letter-spacing:.04em;opacity:.8;}
+#work .project-details[open] > .project-summary::after{content:'Close case study  ↗';}
+@media (max-width: 980px){#snapshot .teaching-snapshot{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width: 620px){#snapshot .teaching-snapshot{grid-template-columns:1fr;gap:0;}#snapshot .snapshot-item{display:flex;justify-content:space-between;gap:14px;align-items:baseline;}#snapshot .snapshot-value{text-align:end;}#work .project-summary::after{margin-top:6px;}}
 
 /* Creative interests: keep the lone third chip centered on narrow screens. */
 @media (max-width: 767px){
