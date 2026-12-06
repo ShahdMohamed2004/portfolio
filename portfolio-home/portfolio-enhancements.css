@@ -150,3 +150,66 @@ html[data-theme="light"] .case-study-evidence{background:rgba(197,155,76,.1);}
     width:min(100%, 280px);
   }
 }
+
+
+/* Gateway view modes: mobile keeps a focused, scroll-first reading rhythm. */
+html[data-experience="mobile"] {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+html[data-experience="mobile"] body {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+/* If Mobile is selected from a laptop/desktop, keep the mobile composition instead of
+   silently falling back to the wide navigation. The actual phone media rules still win
+   naturally on smaller screens. */
+@media (min-width: 861px) {
+  html[data-experience="mobile"] header#siteHeader {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    transform: none;
+    border-radius: 999px;
+  }
+  html[data-experience="mobile"] header#siteHeader nav {
+    padding: 5px 8px 5px 14px;
+    gap: 8px;
+  }
+  html[data-experience="mobile"] header#siteHeader .wordmark { font-size: 1rem; }
+  html[data-experience="mobile"] header#siteHeader .nav-links { display: none; }
+  html[data-experience="mobile"] header#siteHeader .nav-utility .icon-link { display: none; }
+  html[data-experience="mobile"] header#siteHeader .hamburger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 999px;
+  }
+  html[data-experience="mobile"] main.wrap {
+    width: min(100% - 28px, 660px);
+    margin-inline: auto;
+  }
+  html[data-experience="mobile"] .hero {
+    min-height: auto;
+    padding-block: 126px 58px;
+  }
+  html[data-experience="mobile"] .grid-4,
+  html[data-experience="mobile"] .skills-grid,
+  html[data-experience="mobile"] .dev-grid,
+  html[data-experience="mobile"] .value-grid,
+  html[data-experience="mobile"] .materials-grid {
+    grid-template-columns: 1fr !important;
+  }
+  html[data-experience="mobile"] .about-grid { grid-template-columns: 1fr !important; }
+  html[data-experience="mobile"] main > section:not(#home) {
+    padding-block: 52px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-experience="mobile"] { scroll-behavior: auto; }
+}
