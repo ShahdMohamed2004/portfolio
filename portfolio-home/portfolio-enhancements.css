@@ -326,98 +326,7 @@ html[data-experience="mobile"] header#siteHeader .hamburger {
   #teaching .approach-proof{padding-top:12px;}
 }
 
-/* Refined hero pull cord: a small, purposeful theme control in its own upper lane. */
-#home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
-  --cord-length:clamp(68px,6vw,90px);
-  width:38px;
-  height:calc(var(--cord-length) + 42px);
-  color:#e7bd62;
-  z-index:35;
-}
-#home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero:focus-visible{
-  outline-offset:5px;
-  border-radius:14px;
-}
-.theme-cord__mount{width:7px;height:7px;box-shadow:0 2px 7px rgba(231,189,98,.16);}
-.theme-cord__line{top:5px;width:1.25px;box-shadow:0 0 4px rgba(231,189,98,.16);}
-.theme-cord__bulb{width:22px;height:30px;}
-.theme-cord__bulb svg{width:20px;height:26px;stroke-width:1.45;}
-.theme-cord__bulb::before{inset:4px 2px 8px;filter:blur(5px);}
-.theme-cord:hover .theme-cord__bulb,
-.theme-cord:focus-visible .theme-cord__bulb{filter:drop-shadow(0 0 7px rgba(231,189,98,.40));}
-html[data-theme="light"] #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{color:#8c6729;}
-html[data-theme="light"] .theme-cord__line{background:linear-gradient(to bottom,currentColor 0%,rgba(140,103,41,.58) 82%,rgba(140,103,41,.20) 100%);}
-html[data-theme="light"] .theme-cord__bulb svg{fill:rgba(255,238,195,.24);filter:drop-shadow(0 1px 3px rgba(85,56,18,.16));}
-
-@media (max-width:767px){
-  #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
-    --cord-length:62px;
-    width:36px;
-    height:calc(var(--cord-length) + 38px);
-  }
-  .theme-cord__bulb{width:20px;height:28px;}
-  .theme-cord__bulb svg{width:18px;height:24px;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{animation:none;}
-}
-
-/* Scoped theme-cord refinement: below-nav placement is calculated in theme-cord.js. */
-#home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
-  width:42px;
-  height:calc(var(--cord-length) + 44px);
-  z-index:35;
-}
-.theme-cord__mount{
-  width:8px;
-  height:8px;
-  border-width:1px;
-  background:rgba(231,189,98,.18);
-  box-shadow:0 2px 8px rgba(231,189,98,.24),0 0 0 2px rgba(231,189,98,.08);
-}
-.theme-cord__line{top:7px;width:1.2px;}
-.theme-cord__bulb{width:28px;height:32px;}
-.theme-cord__icon{
-  position:relative;
-  z-index:1;
-  display:none;
-  width:28px;
-  height:28px;
-  overflow:visible;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.65;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  filter:drop-shadow(0 1px 3px rgba(4,14,10,.24));
-}
- .theme-cord__bulb .theme-cord__icon{display:none;}
-html:not([data-theme="light"]) .theme-cord__bulb .theme-cord__icon--sun,
-html[data-theme="light"] .theme-cord__bulb .theme-cord__icon--moon{display:block;}
-html:not([data-theme="light"]) .theme-cord__icon--sun{color:#f0c75c;}
-html[data-theme="light"] .theme-cord__icon--moon{color:#80612a;}
-.theme-cord__bulb::before{inset:3px 1px 7px;}
-.theme-cord:hover .theme-cord__icon,
-.theme-cord:focus-visible .theme-cord__icon{filter:drop-shadow(0 0 7px rgba(231,189,98,.48));}
-
-@media (max-width:767px){
-  #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
-    --cord-length:42px;
-    width:36px;
-    height:calc(var(--cord-length) + 36px);
-  }
-  .theme-cord__bulb{width:24px;height:28px;}
-  .theme-cord__icon{width:24px;height:24px;stroke-width:1.55;}
-  .theme-cord__mount{width:7px;height:7px;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .theme-cord__icon,.theme-cord__bulb::before{transition:none !important;}
-}
-
 /* Theme state stays icon-led; the accessible label remains available to assistive tech. */
-#themeCord{font-size:0;}
 .theme-toggle-mobile{position:relative;}
 .theme-toggle-mobile .tt-label{
   position:absolute;
@@ -429,6 +338,44 @@ html[data-theme="light"] .theme-cord__icon--moon{color:#80612a;}
   clip:rect(0,0,0,0);
   white-space:nowrap;
   border:0;
+}
+
+/* Theme is a compact navigation control, never a hero decoration. */
+header#siteHeader .theme-toggle{
+  display:inline-flex !important;
+  flex:0 0 34px !important;
+  width:34px !important;
+  height:34px !important;
+  min-height:34px !important;
+  min-width:34px;
+  padding:0;
+  border-radius:50%;
+}
+header#siteHeader .theme-toggle svg{width:17px;height:17px;}
+@media (max-width:860px){
+  header#siteHeader .theme-toggle{display:inline-flex !important;}
+}
+
+/* Contact actions share one measured row on desktop and one full-width rhythm on phones. */
+#contact .contact-links{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:12px !important;
+  width:min(100%,720px) !important;
+}
+#contact .contact-links .btn{
+  width:100% !important;
+  min-height:48px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:767px){
+  #contact .contact-links{grid-template-columns:minmax(0,1fr) !important;width:100% !important;gap:10px !important;}
+  #contact .contact-links .btn{min-height:46px !important;}
 }
 .theme-toggle-mobile::before{
   content:"☼";

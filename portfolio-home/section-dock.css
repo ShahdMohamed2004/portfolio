@@ -80,20 +80,9 @@
   .section-marquee-track { animation: none; transform: none; }
 }
 
-/* On small screens the same message remains available as calm, static text. */
+/* Mobile is intentionally quieter: no marquee or replacement decorative strip. */
 @media (max-width: 767px) {
-  .section-marquee-track {
-    animation: none;
-    transform: none;
-    width: 100%;
-    min-width: 0;
-  }
-  .section-marquee-group {
-    width: 100%;
-    min-height: 48px;
-    justify-content: center;
-    padding-inline: 1rem;
-  }
-  .section-marquee-group + .section-marquee-group { display: none; }
-  .section-marquee-item { white-space: normal; text-align: center; }
+  .section-marquee { display: none; }
 }
+
+html[data-experience="mobile"] .section-marquee { display: none; }
