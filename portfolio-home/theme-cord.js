@@ -52,13 +52,19 @@
     const cordHeight = parseFloat(style.height) || 200;
     const safeInset = parseFloat(style.getPropertyValue('--cord-safe-right')) || 0;
     const safeRight = Math.max(24, window.innerWidth - Math.max(16, safeInset + 12));
-    const edgeInset = window.innerWidth <= 767 ? 18 : 26;
+    const isMobile = window.innerWidth <= 767;
+    const edgeInset = isMobile ? 18 : 26;
     const centerX = clamp(Math.min(heroRect.right - edgeInset, safeRight - edgeInset), 24, safeRight);
     cord.style.setProperty('--cord-x', `${(centerX - heroRect.left).toFixed(1)}px`);
 
-    // Keep the control in a quiet upper-right lane, clear of the navigation and hero content.
-    const upperLaneTop = heroRect.top + 84;
-    const top = clamp(upperLaneTop - heroRect.top - bulbTop, 18, Math.max(18, heroRect.height - cordHeight));
+    // The hero begins at the viewport top while the header is fixed above it.
+    // Anchor the mount from the header's actual bottom edge so it never starts
+    // behind or visually attaches to the navbar at any viewport size.
+    const header = document.getElementById('siteHeader');
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 72;
+    const headerGap = isMobile ? 8 : 16;
+    const upperLaneTop = Math.max(heroRect.top + (isMobile ? 76 : 92), headerBottom + headerGap);
+    const top = clamp(upperLaneTop - heroRect.top, isMobile ? 72 : 84, Math.max(isMobile ? 72 : 84, heroRect.height - cordHeight));
     cord.style.setProperty('--cord-top', `${top.toFixed(1)}px`);
   }
 

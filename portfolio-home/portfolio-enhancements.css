@@ -363,6 +363,59 @@ html[data-theme="light"] .theme-cord__bulb svg{fill:rgba(255,238,195,.24);filter
   #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{animation:none;}
 }
 
+/* Scoped theme-cord refinement: below-nav placement is calculated in theme-cord.js. */
+#home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
+  width:42px;
+  height:calc(var(--cord-length) + 44px);
+  z-index:35;
+}
+.theme-cord__mount{
+  width:8px;
+  height:8px;
+  border-width:1px;
+  background:rgba(231,189,98,.18);
+  box-shadow:0 2px 8px rgba(231,189,98,.24),0 0 0 2px rgba(231,189,98,.08);
+}
+.theme-cord__line{top:7px;width:1.2px;}
+.theme-cord__bulb{width:28px;height:32px;}
+.theme-cord__icon{
+  position:relative;
+  z-index:1;
+  display:none;
+  width:28px;
+  height:28px;
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 1px 3px rgba(4,14,10,.24));
+}
+ .theme-cord__bulb .theme-cord__icon{display:none;}
+html:not([data-theme="light"]) .theme-cord__bulb .theme-cord__icon--sun,
+html[data-theme="light"] .theme-cord__bulb .theme-cord__icon--moon{display:block;}
+html:not([data-theme="light"]) .theme-cord__icon--sun{color:#f0c75c;}
+html[data-theme="light"] .theme-cord__icon--moon{color:#80612a;}
+.theme-cord__bulb::before{inset:3px 1px 7px;}
+.theme-cord:hover .theme-cord__icon,
+.theme-cord:focus-visible .theme-cord__icon{filter:drop-shadow(0 0 7px rgba(231,189,98,.48));}
+
+@media (max-width:767px){
+  #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
+    --cord-length:42px;
+    width:36px;
+    height:calc(var(--cord-length) + 36px);
+  }
+  .theme-cord__bulb{width:24px;height:28px;}
+  .theme-cord__icon{width:24px;height:24px;stroke-width:1.55;}
+  .theme-cord__mount{width:7px;height:7px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .theme-cord__icon,.theme-cord__bulb::before{transition:none !important;}
+}
+
 /* Theme state stays icon-led; the accessible label remains available to assistive tech. */
 #themeCord{font-size:0;}
 .theme-toggle-mobile{position:relative;}
