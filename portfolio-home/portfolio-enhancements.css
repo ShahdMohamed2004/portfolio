@@ -263,3 +263,32 @@ html[data-experience="mobile"] main > section:not(#home) {
    it stays the selected Desktop route while retaining only safe viewport fitting. */
 html[data-experience="desktop"] { --selected-experience: desktop; }
 html[data-experience="mobile"] { --selected-experience: mobile; }
+
+
+/* Mobile header alignment repair: stable chrome, safe-area spacing, no floating pill effect. */
+html[data-experience="mobile"] header#siteHeader {
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  width: auto;
+  max-width: none;
+  min-height: 58px;
+  padding: 0;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px -22px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(255,255,255,.10);
+}
+html[data-experience="mobile"] header#siteHeader nav {
+  min-height: 58px;
+  padding: 0 12px;
+  gap: 10px;
+}
+html[data-experience="mobile"] header#siteHeader .nav-utility {
+  min-width: 0;
+  gap: 6px;
+}
+html[data-experience="mobile"] header#siteHeader .hamburger {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 8px;
+}
