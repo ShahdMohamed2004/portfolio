@@ -485,3 +485,91 @@ html[data-theme="light"] #snapshot .snapshot-item{
 @media (prefers-reduced-motion:reduce){
   :is(#snapshot .snapshot-item,#creative .creative-item,#teaching .approach-step){transition:none !important;}
 }
+
+/* Mobile audit: keep information architecture stable instead of letting inline
+   content decide each card's width independently. */
+@media (max-width: 767px){
+  html{scroll-padding-top:calc(94px + env(safe-area-inset-top));}
+  header#siteHeader{
+    z-index:1000;
+    isolation:isolate;
+    background:rgba(21,40,37,.90);
+    backdrop-filter:blur(18px) saturate(1.15);
+    -webkit-backdrop-filter:blur(18px) saturate(1.15);
+  }
+  html[data-theme="light"] header#siteHeader{background:rgba(247,242,236,.90);}
+  main > section:not(#home){scroll-margin-top:calc(94px + env(safe-area-inset-top));}
+
+  #snapshot .section-head{margin-bottom:16px;}
+  #snapshot .teaching-snapshot{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    align-items:stretch;
+  }
+  #snapshot .snapshot-item{
+    min-width:0;
+    min-height:104px;
+    padding:14px 13px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:8px;
+    box-sizing:border-box;
+  }
+  #snapshot .snapshot-label{
+    display:block;
+    margin:0;
+    font-size:.62rem;
+    line-height:1.15;
+    letter-spacing:.12em;
+  }
+  #snapshot .snapshot-value{
+    display:block;
+    max-width:100%;
+    font-size:.84rem;
+    line-height:1.42;
+    overflow-wrap:break-word;
+    text-wrap:balance;
+  }
+
+  #creative .section-head{margin-bottom:16px;}
+  #creative .creative-row{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:10px;
+    width:100%;
+    margin:0 0 16px;
+    align-items:stretch;
+  }
+  #creative .creative-item,
+  #creative .creative-item:nth-child(3){
+    width:100% !important;
+    min-width:0;
+    min-height:58px;
+    box-sizing:border-box;
+    padding:15px 16px;
+    display:flex !important;
+    align-items:center;
+    justify-content:flex-start;
+    gap:11px;
+    border-radius:14px !important;
+    text-align:start;
+  }
+  #creative .creative-icon{flex:0 0 22px;width:22px;height:22px;}
+  #creative .creative-item > span:last-child{min-width:0;overflow-wrap:break-word;}
+  #creative #creativeLead{
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:14px 16px;
+    box-sizing:border-box;
+    line-height:1.65;
+  }
+}
+
+@media (max-width:360px){
+  #snapshot .teaching-snapshot{grid-template-columns:1fr;}
+  #snapshot .snapshot-item{min-height:0;padding:13px 14px;}
+}

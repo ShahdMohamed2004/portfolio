@@ -108,6 +108,7 @@
   <link rel="stylesheet" href="visual-refresh.css?v=1.0.7">
   <link rel="stylesheet" href="section-dock.css?v=3.1.0">
   <link rel="stylesheet" href="portfolio-enhancements.css?v=1.7.0">
+  <link rel="stylesheet" href="daylight-pull.css?v=1.0.0">
 <style>
   :root{
     --ink:#152825;
@@ -3010,10 +3011,6 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
       <div class="mini-control-pill" aria-label="Language control">
         <button class="lang-toggle" id="langToggle" aria-label="Switch to Arabic">العربية</button>
       </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
-        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.6 8.6 0 1 0 20 15.5Z"/></svg>
-        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
-      </button>
       <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -3053,6 +3050,19 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
   <!-- HERO -->
   <section class="hero shahd-badge-hero" id="home" data-scene="hero" style="border-top:none;">
     <span class="hero-note" id="heroNote"></span>
+    <button class="daylight-pull" id="daylightPull" type="button" aria-label="Pull to switch to light mode" title="Pull to switch theme" aria-pressed="false">
+      <span class="daylight-pull-origin" aria-hidden="true"><span></span></span>
+      <span class="daylight-pull-rope" aria-hidden="true"><span class="daylight-pull-twist"></span></span>
+      <span class="daylight-pull-handle" aria-hidden="true">
+        <span class="daylight-pull-handle-cap"></span>
+        <span class="daylight-pull-medallion">
+          <svg class="daylight-pull-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"></path></svg>
+          <svg class="daylight-pull-moon" viewBox="0 0 24 24" fill="none"><path d="M19.1 15.6A8 8 0 0 1 8.4 4.9 8.2 8.2 0 1 0 19.1 15.6Z"></path></svg>
+        </span>
+        <span class="daylight-pull-grip" aria-hidden="true"></span>
+      </span>
+      <span class="daylight-pull-tooltip" role="tooltip">Pull to change the light</span>
+    </button>
     <h1 id="heroHeadline" class="shimmer-text hero-editorial-headline" data-shimmer="Teaching to See, Learning to Be"><span>Teaching to <em>See</em>,</span><span>Learning to <em>Be</em></span></h1>
     <p class="lead" id="heroLead"></p>
 
@@ -4114,9 +4124,7 @@ const SITE_AR = {
     ];
     document.getElementById('creativeRow').innerHTML = data.creative.map((c, i) => {
       const item = `<span class="creative-icon">${creativeIcons[i] || creativeIcons[0]}</span><span>${escapeHtml(c)}</span>`;
-      return i === 0
-        ? `<a class="creative-item reveal-item" href="${safeExternalUrl('https://www.instagram.com/shahd_mohamed__2004')}" target="_blank" rel="noopener noreferrer" aria-label="${lang === 'ar' ? 'التصوير الفوتوغرافي على Instagram' : 'Photography on Instagram'}">${item}<span class="creative-external" aria-hidden="true">↗</span></a>`
-        : `<span class="creative-item reveal-item">${item}</span>`;
+      return `<span class="creative-item reveal-item">${item}</span>`;
     }).join('');
     document.getElementById('creativeLead').textContent = data.creativeLead;
     document.getElementById('creativeLead').classList.add('creative-lead');
@@ -4966,5 +4974,6 @@ const SITE_AR = {
 
 
   <script src="section-dock.js?v=3.1.0" defer></script>
+  <script src="daylight-pull.js?v=1.0.0" defer></script>
 </body>
 </html>
