@@ -44,24 +44,19 @@
   function placeCord() {
     placementFrame = 0;
     const heroRect = hero.getBoundingClientRect();
-    const realCard = badgeHost?.shadowRoot?.querySelector('.card');
-    const cardRect = realCard?.getBoundingClientRect() || badgeHost?.getBoundingClientRect();
     if (!heroRect.width || !heroRect.height) return;
 
     const style = getComputedStyle(cord);
     const bulbStyle = getComputedStyle(bulb);
     const bulbTop = parseFloat(bulbStyle.top) || 0;
-    const bulbHeight = bulb.getBoundingClientRect().height || 36;
     const cordHeight = parseFloat(style.height) || 200;
     const safeInset = parseFloat(style.getPropertyValue('--cord-safe-right')) || 0;
     const safeRight = Math.max(24, window.innerWidth - Math.max(16, safeInset + 12));
-    const preferredX = heroRect.right - 12;
-    const afterCardX = cardRect ? cardRect.right + 30 : preferredX;
-    const centerX = clamp(Math.max(preferredX, afterCardX), 24, safeRight);
+    const edgeInset = window.innerWidth <= 767 ? 18 : 26;
+    const centerX = clamp(Math.min(heroRect.right - edgeInset, safeRight - edgeInset), 24, safeRight);
     cord.style.setProperty('--cord-x', `${(centerX - heroRect.left).toFixed(1)}px`);
 
-    // Keep the control in a quiet upper lane, clear of the navigation and hero content.
-    // Its horizontal lane is still calculated from the identity card below.
+    // Keep the control in a quiet upper-right lane, clear of the navigation and hero content.
     const upperLaneTop = heroRect.top + 84;
     const top = clamp(upperLaneTop - heroRect.top - bulbTop, 18, Math.max(18, heroRect.height - cordHeight));
     cord.style.setProperty('--cord-top', `${top.toFixed(1)}px`);

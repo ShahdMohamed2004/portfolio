@@ -328,7 +328,7 @@ html[data-experience="mobile"] header#siteHeader .hamburger {
 
 /* Refined hero pull cord: a small, purposeful theme control in its own upper lane. */
 #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
-  --cord-length:clamp(78px,7vw,104px);
+  --cord-length:clamp(68px,6vw,90px);
   width:38px;
   height:calc(var(--cord-length) + 42px);
   color:#e7bd62;
@@ -351,7 +351,7 @@ html[data-theme="light"] .theme-cord__bulb svg{fill:rgba(255,238,195,.24);filter
 
 @media (max-width:767px){
   #home.hero.shahd-badge-hero > .theme-cord.theme-cord--hero{
-    --cord-length:76px;
+    --cord-length:62px;
     width:36px;
     height:calc(var(--cord-length) + 38px);
   }
