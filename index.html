@@ -79,7 +79,7 @@
           loading.setAttribute('aria-hidden', 'false');
           requestAnimationFrame(() => {
             /* Give the browser one painted frame so the gold sweep is actually visible. */
-            setTimeout(() => window.location.assign(card.href), 2000);
+            setTimeout(() => window.location.assign(card.href), 1550);
           });
         });
         card.addEventListener('pointermove', (event) => {
