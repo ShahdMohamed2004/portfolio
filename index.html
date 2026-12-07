@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=202612070512" />
+    <link rel="stylesheet" href="./styles.css?v=202612070558" />
   </head>
   <body>
     <div class="shell">
@@ -69,6 +69,7 @@
         navigating = true;
         const source = this instanceof Element ? this : document.querySelector('.choice.desktop');
         const selected = source.classList.contains('mobile') ? 'mobile' : 'desktop';
+        const sourceRect = source.getBoundingClientRect();
         document.querySelectorAll('.choice').forEach(card => card.classList.toggle('is-selected', card === source));
         document.querySelectorAll('.choice').forEach(card => card.classList.toggle('is-dimmed', card !== source));
         const transition = document.createElement('div');
@@ -93,10 +94,13 @@
           </div>
           <span class="cinematic-status">Opening your view</span>`;
         body.appendChild(transition);
+        transition.style.setProperty('--from-x', `${sourceRect.left + sourceRect.width / 2 - window.innerWidth / 2}px`);
+        transition.style.setProperty('--from-y', `${sourceRect.top + sourceRect.height / 2 - window.innerHeight / 2}px`);
+        transition.style.setProperty('--from-scale', selected === 'mobile' ? '.34' : '.42');
         body.classList.add('is-navigating');
         requestAnimationFrame(() => transition.classList.add('is-active'));
         requestAnimationFrame(() => {
-          const duration = reducedMotion.matches ? 220 : 1080;
+          const duration = reducedMotion.matches ? 320 : 1480;
           setTimeout(() => window.location.assign(href), duration);
         });
       }
