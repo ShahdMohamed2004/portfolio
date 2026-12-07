@@ -181,7 +181,7 @@ h1 em, .choice-title em { color: var(--rose); font-style: italic; }
   border-radius: inherit;
   background: linear-gradient(90deg, #c88a28, #ffe49a 46%, #f4bf43 72%, #c88a28);
   box-shadow: 0 0 8px #f5c65b, 0 0 18px rgba(245,198,91,.82);
-  animation: gatewayLoadingSweep .58s cubic-bezier(.4,0,.2,1) infinite;
+  animation: gatewayLoadingSweep .92s cubic-bezier(.4,0,.2,1) infinite;
 }
 body.is-navigating .gateway-loading { opacity: 1; }
 body.is-navigating .gateway-loading-card { transform: translateY(0) scale(1); }
