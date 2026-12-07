@@ -60,9 +60,10 @@
     const centerX = clamp(Math.max(preferredX, afterCardX), 24, safeRight);
     cord.style.setProperty('--cord-x', `${(centerX - heroRect.left).toFixed(1)}px`);
 
-    // The lamp hangs beside the card's middle, in its own lane along the hero edge.
-    const cardMiddleY = cardRect ? cardRect.top + cardRect.height / 2 : heroRect.top + heroRect.height * 0.55;
-    const top = clamp(cardMiddleY - heroRect.top - bulbTop - bulbHeight / 2, 112, Math.max(112, heroRect.height - cordHeight));
+    // Keep the control in a quiet upper lane, clear of the navigation and hero content.
+    // Its horizontal lane is still calculated from the identity card below.
+    const upperLaneTop = heroRect.top + 84;
+    const top = clamp(upperLaneTop - heroRect.top - bulbTop, 18, Math.max(18, heroRect.height - cordHeight));
     cord.style.setProperty('--cord-top', `${top.toFixed(1)}px`);
   }
 
