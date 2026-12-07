@@ -182,12 +182,15 @@ h1 em, .choice-title em { color: var(--rose); font-style: italic; }
   background: linear-gradient(90deg, #c88a28, #ffe49a 46%, #f4bf43 72%, #c88a28);
   box-shadow: 0 0 8px #f5c65b, 0 0 18px rgba(245,198,91,.82);
   transform: scaleX(0);
-  transform-origin: left center;
+  transform-origin: left center !important;
+  direction: ltr;
   background-size: 220% 100%;
-  animation: gatewayLoadingFill 1.4s cubic-bezier(.22,.7,.25,1) forwards;
+  animation: gatewayLoadingFill 1s cubic-bezier(.22,.7,.25,1) forwards;
+  animation-play-state: paused;
 }
 body.is-navigating .gateway-loading { opacity: 1; }
 body.is-navigating .gateway-loading-card { transform: translateY(0) scale(1); }
+body.is-navigating .gateway-loading-track span { animation-play-state: running; }
 @keyframes gatewayLoadingFill {
   0% { transform: scaleX(0); background-position: 0% 50%; }
   72% { transform: scaleX(.82); background-position: 72% 50%; }

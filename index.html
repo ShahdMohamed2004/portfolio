@@ -6,17 +6,6 @@
     <meta name="theme-color" content="#160d12" />
     <meta name="description" content="Choose a tailored desktop or mobile experience for Shahd Mohamed's portfolio." />
     <title>Shahd Mohamed — Choose your experience</title>
-    <script>
-      // Open the actual portfolio by default. Keep the chooser available at
-      // ?choose=1 for visitors who explicitly want to select an experience.
-      (() => {
-        const params = new URLSearchParams(window.location.search);
-        if (params.has('choose') || params.has('view')) return;
-        const view = window.matchMedia('(min-width: 768px)').matches ? 'desktop' : 'mobile';
-        const target = new URL(`portfolio-home/index.html?view=${view}`, window.location.href);
-        window.location.replace(target.href);
-      })();
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
@@ -76,22 +65,29 @@
     </div>
     <script>
       const body = document.body;
+      const loading = document.getElementById('gatewayLoading');
+      let navigating = false;
+
+      function openExperience(href) {
+        if (!loading || navigating) return;
+        navigating = true;
+        body.classList.add('is-navigating');
+        loading.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          /* Keep the transition intentional but short: one second, then navigate. */
+          setTimeout(() => window.location.assign(href), 1000);
+        });
+      }
+
       window.addEventListener('pointermove', (event) => {
         body.style.setProperty('--mx', `${event.clientX}px`);
         body.style.setProperty('--my', `${event.clientY}px`);
       }, { passive: true });
       document.querySelectorAll('.choice').forEach((card) => {
         card.addEventListener('click', (event) => {
-          if (event.defaultPrevented || event.button > 0) return;
-          const loading = document.getElementById('gatewayLoading');
-          if (!loading || document.body.classList.contains('is-navigating')) return;
+          if (event.defaultPrevented || event.button > 0 || navigating) return;
           event.preventDefault();
-          document.body.classList.add('is-navigating');
-          loading.setAttribute('aria-hidden', 'false');
-          requestAnimationFrame(() => {
-            /* Give the browser one painted frame so the gold sweep is actually visible. */
-            setTimeout(() => window.location.assign(card.href), 1500);
-          });
+          openExperience(card.href);
         });
         card.addEventListener('pointermove', (event) => {
           const rect = card.getBoundingClientRect();
@@ -99,6 +95,14 @@
           card.style.setProperty('--card-y', `${event.clientY - rect.top}px`);
         }, { passive: true });
       });
+
+      // The direct root URL also uses the same one-second visual handoff.
+      const params = new URLSearchParams(window.location.search);
+      if (!params.has('choose') && !params.has('view')) {
+        const view = window.matchMedia('(min-width: 768px)').matches ? 'desktop' : 'mobile';
+        const target = new URL(`portfolio-home/index.html?view=${view}`, window.location.href);
+        openExperience(target.href);
+      }
     </script>
   </body>
 </html>
