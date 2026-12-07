@@ -57,25 +57,45 @@
         <a href="./portfolio-home/">View portfolio home</a>
       </footer>
     </div>
-    <div class="gateway-loading" id="gatewayLoading" aria-hidden="true">
-      <div class="gateway-loading-card" role="status" aria-live="polite">
-        <span class="gateway-loading-label">Opening your view</span>
-        <span class="gateway-loading-track"><span></span></span>
-      </div>
-    </div>
     <script>
       const body = document.body;
-      const loading = document.getElementById('gatewayLoading');
       let navigating = false;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       function openExperience(href) {
-        if (!loading || navigating) return;
+        if (navigating) return;
         navigating = true;
+        const source = this instanceof Element ? this : document.querySelector('.choice.desktop');
+        const selected = source.classList.contains('mobile') ? 'mobile' : 'desktop';
+        document.querySelectorAll('.choice').forEach(card => card.classList.toggle('is-selected', card === source));
+        document.querySelectorAll('.choice').forEach(card => card.classList.toggle('is-dimmed', card !== source));
+        const transition = document.createElement('div');
+        transition.className = `cinematic-transition cinematic-${selected}`;
+        transition.setAttribute('role', 'status');
+        transition.setAttribute('aria-live', 'polite');
+        transition.setAttribute('aria-label', `Opening ${selected} portfolio experience`);
+        transition.innerHTML = `
+          <div class="cinematic-backdrop" aria-hidden="true"></div>
+          <svg class="cinematic-orbits" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="orbit orbit-wide" x="34" y="34" width="932" height="632" rx="42"></rect>
+            <rect class="orbit orbit-tight" x="70" y="70" width="860" height="560" rx="34"></rect>
+            <circle class="orbit-spark orbit-spark-a" cx="34" cy="350" r="3"></circle>
+            <circle class="orbit-spark orbit-spark-b" cx="966" cy="350" r="2.5"></circle>
+          </svg>
+          <div class="cinematic-device" aria-hidden="true">
+            <div class="cinematic-screen">
+              <div class="cinematic-card">${source ? source.innerHTML : ''}</div>
+              <span class="cinematic-reflection"></span>
+            </div>
+            <span class="cinematic-stand"></span>
+          </div>
+          <span class="cinematic-status">Opening your view</span>`;
+        body.appendChild(transition);
         body.classList.add('is-navigating');
-        loading.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => transition.classList.add('is-active'));
         requestAnimationFrame(() => {
-          /* Keep the transition intentional but short: one second, then navigate. */
-          setTimeout(() => window.location.assign(href), 1000);
+          const duration = reducedMotion.matches ? 220 : 1080;
+          setTimeout(() => window.location.assign(href), duration);
         });
       }
 
@@ -87,7 +107,7 @@
         card.addEventListener('click', (event) => {
           if (event.defaultPrevented || event.button > 0 || navigating) return;
           event.preventDefault();
-          openExperience(card.href);
+          openExperience.call(card, card.href);
         });
         card.addEventListener('pointermove', (event) => {
           const rect = card.getBoundingClientRect();
@@ -95,14 +115,6 @@
           card.style.setProperty('--card-y', `${event.clientY - rect.top}px`);
         }, { passive: true });
       });
-
-      // The direct root URL also uses the same one-second visual handoff.
-      const params = new URLSearchParams(window.location.search);
-      if (!params.has('choose') && !params.has('view')) {
-        const view = window.matchMedia('(min-width: 768px)').matches ? 'desktop' : 'mobile';
-        const target = new URL(`portfolio-home/index.html?view=${view}`, window.location.href);
-        openExperience(target.href);
-      }
     </script>
   </body>
 </html>
