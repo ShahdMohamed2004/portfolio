@@ -6,6 +6,17 @@
     <meta name="theme-color" content="#160d12" />
     <meta name="description" content="Choose a tailored desktop or mobile experience for Shahd Mohamed's portfolio." />
     <title>Shahd Mohamed — Choose your experience</title>
+    <script>
+      // Open the actual portfolio by default. Keep the chooser available at
+      // ?choose=1 for visitors who explicitly want to select an experience.
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('choose') || params.has('view')) return;
+        const view = window.matchMedia('(min-width: 768px)').matches ? 'desktop' : 'mobile';
+        const target = new URL(`portfolio-home/index.html?view=${view}`, window.location.href);
+        window.location.replace(target.href);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />

@@ -80,18 +80,30 @@
   .section-marquee-track { animation: none; transform: none; }
 }
 
-/* Mobile is intentionally quieter: no marquee or replacement decorative strip. */
+/* Keep the separator visible in both experiences; compact it on small screens. */
 @media (max-width: 767px) {
-  .section-marquee { display: none; }
+  .section-marquee {
+    margin-block: 24px;
+  }
+  .section-marquee-group {
+    min-height: 40px;
+    padding-inline: 1rem;
+  }
+  .section-marquee-item {
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+  .section-marquee-item strong {
+    padding-inline: 1rem;
+    font-size: 12px;
+  }
+  .section-marquee-track {
+    animation-duration: 64s;
+  }
 }
 
-html[data-experience="mobile"] .section-marquee { display: none; }
-
-/* The gateway choice is authoritative: Desktop owns the moving marquee,
-   while Mobile stays intentionally quiet. */
-html[data-experience="desktop"] .section-marquee { display: block; }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  html[data-experience="desktop"] .section-marquee-track {
-    animation: portfolio-marquee 48s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .section-marquee-track {
+    animation-name: portfolio-marquee;
   }
 }

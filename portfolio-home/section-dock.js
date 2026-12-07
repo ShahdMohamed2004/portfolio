@@ -18,17 +18,19 @@
     .map(phrase => `<span class="section-marquee-item"><span>${phrase}</span><strong>✦</strong></span>`)
     .join('');
 
-  // Keep one copy per group: two groups are enough for a seamless desktop loop
-  // without multiplying the same message across the page.
+  // Keep one copy per group: two groups are enough for a seamless loop
+  // without multiplying the same message inside a single marquee.
   const group = phraseRun;
   const markup = `<div class="section-marquee-track"><div class="section-marquee-group">${group}</div><div class="section-marquee-group">${group}</div></div>`;
 
-  // Use the marquee once, directly after the hero, as a transition into the work.
-  const hero = document.getElementById('home') || sections[0];
-  if (!hero || document.querySelector('.section-marquee')) return;
-  const marquee = document.createElement('div');
-  marquee.className = 'section-marquee';
-  marquee.setAttribute('aria-hidden', 'true');
-  marquee.innerHTML = markup;
-  hero.insertAdjacentElement('afterend', marquee);
+  // The marquee is a separator between every section, not only after the hero.
+  // This keeps the long portfolio readable as distinct chapters on every route.
+  sections.slice(0, -1).forEach(section => {
+    const marquee = document.createElement('div');
+    marquee.className = 'section-marquee';
+    marquee.dataset.between = `${section.id || 'section'}-next`;
+    marquee.setAttribute('aria-hidden', 'true');
+    marquee.innerHTML = markup;
+    section.insertAdjacentElement('afterend', marquee);
+  });
 })();
