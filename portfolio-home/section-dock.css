@@ -80,7 +80,13 @@
   .section-marquee-track { animation: none; transform: none; }
 }
 
-/* Keep the separator visible in both experiences; compact it on small screens. */
+/* The moving separator belongs to the Desktop experience only. */
+html[data-experience="mobile"] .section-marquee {
+  display: none;
+}
+
+/* Keep Desktop readable at smaller viewport widths without enabling it for
+   the explicitly selected Mobile experience. */
 @media (max-width: 767px) {
   .section-marquee {
     margin-block: 24px;
@@ -103,7 +109,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .section-marquee-track {
+  html[data-experience="desktop"] .section-marquee-track {
     animation-name: portfolio-marquee;
   }
 }

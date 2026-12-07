@@ -3045,6 +3045,11 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
     </div>
     <div class="mm-divider"></div>
     <button class="lang-toggle lang-toggle-mobile" id="langToggleMobile" aria-label="Switch to Arabic">العربية</button>
+    <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Switch to light mode" title="Switch theme" aria-pressed="false">
+      <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.6 8.6 0 1 0 20 15.5Z"/></svg>
+      <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+      <span class="tt-label">Switch theme</span>
+    </button>
   </div>
 </nav>
 
@@ -3063,7 +3068,6 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
       <a class="btn hero-action" href="#work" id="btnWork"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 5h5v5M19 5l-8 8"/><path d="M19 13v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg><span class="button-label">Explore my work</span></a>
     </div>
 
-    <shahd-lanyard class="shahd-badge-mount" photo="assets/about.webp" aria-label="Interactive professional identity badge"></shahd-lanyard>
     <div class="tense-diagram" id="tenseDiagram">
       <svg viewBox="0 0 640 136" aria-hidden="true">
         <path class="timeline-base" d="M10,68 H630" pathLength="1" aria-hidden="true" />
@@ -4932,15 +4936,18 @@ const SITE_AR = {
   }
   window.togglePortfolioTheme = toggleTheme;
   function updateThemeControl(theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'){
-    const control = document.getElementById('themeToggle');
-    if(!control) return;
     const isLight = theme === 'light';
     const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
-    control.setAttribute('aria-label', label);
-    control.setAttribute('title', label);
-    control.setAttribute('aria-pressed', String(isLight));
+    ['themeToggle','themeToggleMobile'].forEach(id => {
+      const control = document.getElementById(id);
+      if(!control) return;
+      control.setAttribute('aria-label', label);
+      control.setAttribute('title', label);
+      control.setAttribute('aria-pressed', String(isLight));
+    });
   }
   document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('themeToggleMobile')?.addEventListener('click', toggleTheme);
   let initialTheme = 'dark';
   try{ initialTheme = localStorage.getItem('siteTheme') === 'light' ? 'light' : 'dark'; }catch(e){}
   applyTheme(initialTheme);
