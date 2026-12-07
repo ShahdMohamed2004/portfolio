@@ -86,3 +86,12 @@
 }
 
 html[data-experience="mobile"] .section-marquee { display: none; }
+
+/* The gateway choice is authoritative: Desktop owns the moving marquee,
+   while Mobile stays intentionally quiet. */
+html[data-experience="desktop"] .section-marquee { display: block; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html[data-experience="desktop"] .section-marquee-track {
+    animation: portfolio-marquee 48s linear infinite;
+  }
+}
