@@ -184,7 +184,7 @@ h1 em, .choice-title em { color: var(--rose); font-style: italic; }
   transform: scaleX(0);
   transform-origin: left center;
   background-size: 220% 100%;
-  animation: gatewayLoadingFill 1.45s cubic-bezier(.22,.7,.25,1) forwards;
+  animation: gatewayLoadingFill 1.4s cubic-bezier(.22,.7,.25,1) forwards;
 }
 body.is-navigating .gateway-loading { opacity: 1; }
 body.is-navigating .gateway-loading-card { transform: translateY(0) scale(1); }
