@@ -1,11 +1,11 @@
 # Delivery outcomes
 
-- [x] Preserve the existing dark-wine editorial identity, brand colors, elegant serif typography, background treatment, and overall landing-page concept.
-- [x] Provide a responsive hero headline with balanced line breaks and fluid `clamp()` typography.
-- [x] Provide two fully clickable experience cards linking to the desktop and mobile portfolio paths.
-- [x] Stack the cards vertically on mobile and display them side by side at 900px and wider.
-- [x] Use a responsive container with a maximum desktop width of 1200px, global `border-box`, safe-area insets, and viewport-height-aware spacing.
-- [x] Refine card height, padding, icon sizing, spacing, alignment, hover/focus states, and click targets.
-- [x] Verify the page at 360×800, 390×844, 430×932, 768×1024, 1366×768, and 1920×1080.
+- [x] Clicking the Android app CTA opens a branded landing page first instead of downloading the APK immediately.
+- [x] The app landing page visibly includes the Shahd Mohamed SM logo, an official-companion indicator, a clear Android download button, and return navigation to the portfolio.
+- [x] The gateway preserves clear desktop and mobile entry points and uses the same cinematic handoff for the portfolio-home link instead of a direct jump.
+- [x] The gateway transition keeps a readable loading status and respects `prefers-reduced-motion`.
+- [x] Navigation stays relative inside the managed preview so the gateway, portfolio, app landing page, desktop route, and mobile route work together.
+- [x] Route metadata and managed static build configuration cover the gateway, portfolio, app landing page, desktop route, and mobile route.
+- [x] Managed project branding points to the existing Shahd Mohamed SM logo asset.
 
-Validation evidence: responsive screenshots captured on all six requested viewports; browser console measured `document.scrollWidth === clientWidth` at the desktop preview; HTTP checks returned 200 for `/`, `/styles.css`, and `/manus-routes.json`.
+Validation evidence: HTTP requests returned 200 for `/`, `/portfolio-home/`, `/portfolio-home/app-download.html`, `/desktop/`, `/mobile/`, and `/manus-routes.json`. HTML and JSON parsing passed, executable inline JavaScript syntax checks passed, and phone-sized screenshots confirmed the gateway, portfolio, and branded app landing page render correctly.

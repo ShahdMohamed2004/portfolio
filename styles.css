@@ -193,3 +193,10 @@ h1 em, .choice-title em { color: var(--rose); font-style: italic; }
   .cinematic-orbits { opacity: .35; transform: none; }
   .choice.is-selected .arrow::after { animation: none; }
 }
+
+
+/* Gateway-to-portfolio handoff polish */
+.cinematic-transition .cinematic-status{display:inline-flex;align-items:center;gap:.18em;min-width:11ch;justify-content:center;}
+.cinematic-status-dot{display:inline-block;animation:gatewayDots 1s steps(3,end) infinite;}
+@keyframes gatewayDots{0%,20%{opacity:.2}45%{opacity:.55}70%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cinematic-status-dot{animation:none}.cinematic-transition{transition:none!important}}
