@@ -1240,3 +1240,23 @@ html[data-theme="light"] #materials .materials-reader .materials-reader-status[d
   border-radius: inherit;
 }
 .sm-ownership-mark span { display: none; }
+
+/* Light mode only: match the moving section separator to the burgundy palette. */
+html[data-theme="light"] .section-marquee {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(93, 31, 46, 0.96),
+      rgba(164, 95, 108, 0.90) 50%,
+      rgba(93, 31, 46, 0.96)
+    ),
+    #7a263a !important;
+}
+
+html[data-theme="light"] .section-marquee::before {
+  background: linear-gradient(90deg, rgba(93, 31, 46, 0.98), transparent) !important;
+}
+
+html[data-theme="light"] .section-marquee::after {
+  background: linear-gradient(270deg, rgba(93, 31, 46, 0.98), transparent) !important;
+}
