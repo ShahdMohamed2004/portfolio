@@ -228,8 +228,11 @@
     .flight-card.mobile-mode .art-arch { width:56%;height:82%;right:18%; }
     .flight-card.mobile-mode .device-screen { background:#071a15; }
     .flight-card.mobile-mode.is-revealing .device-screen { box-shadow:0 0 0 1px rgba(245,210,139,.45),inset 0 0 0 1px rgba(255,255,255,.04),0 0 28px rgba(147,204,156,.18); }
-    .spark { position:fixed;z-index:72;width:3px;height:3px;border-radius:50%;background:#ffe5b0;box-shadow:0 0 9px 3px rgba(255,208,133,.72);pointer-events:none;animation:sparkFly .75s ease-out forwards; }
-    @keyframes sparkFly { from{opacity:0;transform:translate(0,0) scale(.5)} 20%{opacity:1} to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)} }
+    .spark { position:fixed;z-index:72;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff9e4 0 18%,#ffe4a0 36%,rgba(232,205,145,.62) 58%,transparent 76%);box-shadow:0 0 10px 2px rgba(255,218,145,.62);pointer-events:none;animation:sparkFly var(--spark-duration,980ms) cubic-bezier(.16,.72,.24,1) var(--spark-delay,0ms) both; }
+    .spark::before,.spark::after { content:"";position:absolute;left:50%;top:50%;border-radius:99px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(255,246,214,.95),transparent);box-shadow:0 0 7px rgba(255,221,158,.7); }
+    .spark::before { width:19px;height:1px; }
+    .spark::after { width:1px;height:19px;background:linear-gradient(180deg,transparent,rgba(255,246,214,.95),transparent); }
+    @keyframes sparkFly { 0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(0)} 14%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(24deg)} 76%{opacity:.9} 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.16) rotate(110deg)} }
 
     @media(min-width:761px) and (max-width:940px) {
       .intro { grid-template-columns:minmax(0,1fr) 190px; column-gap:18px; }
@@ -521,15 +524,39 @@
         return { node: clone, rect };
       }
 
-      function addSparks(rect) {
-        const count = 7;
+      function addSparks(rect, mode = 'burst') {
+        if (reducedMotion) return;
+        const count = mode === 'settle' ? 10 : 22;
+        const cx = rect.left + rect.width * .5;
+        const cy = rect.top + rect.height * .5;
         for (let i = 0; i < count; i++) {
           const spark = document.createElement('i');
           spark.className = 'spark';
-          spark.style.left = `${rect.left + Math.random() * rect.width}px`;
-          spark.style.top = `${rect.top + Math.random() * rect.height}px`;
-          spark.style.setProperty('--dx', `${(Math.random() - .5) * 80}px`);
-          spark.style.setProperty('--dy', `${(Math.random() - .5) * 66}px`);
+          let x, y, angle;
+          if (mode === 'settle') {
+            const spreadX = Math.min(rect.width * .22, 150);
+            const spreadY = Math.min(rect.height * .16, 110);
+            x = cx + (Math.random() - .5) * spreadX * 2;
+            y = cy + (Math.random() - .5) * spreadY * 2;
+            angle = Math.atan2(y - cy, x - cx);
+          } else {
+            const side = i % 4;
+            const along = Math.random();
+            if (side === 0) { x = rect.left + rect.width * along; y = rect.top; }
+            else if (side === 1) { x = rect.left + rect.width; y = rect.top + rect.height * along; }
+            else if (side === 2) { x = rect.left + rect.width * along; y = rect.top + rect.height; }
+            else { x = rect.left; y = rect.top + rect.height * along; }
+            angle = Math.atan2(y - cy, x - cx);
+          }
+          const distance = mode === 'settle' ? 18 + Math.random() * 34 : 28 + Math.random() * 78;
+          spark.style.left = `${x}px`;
+          spark.style.top = `${y}px`;
+          spark.style.width = `${3 + Math.random() * 3}px`;
+          spark.style.height = spark.style.width;
+          spark.style.setProperty('--dx', `${Math.cos(angle) * distance + (Math.random() - .5) * 18}px`);
+          spark.style.setProperty('--dy', `${Math.sin(angle) * distance + (Math.random() - .5) * 18}px`);
+          spark.style.setProperty('--spark-duration', `${780 + Math.random() * 520}ms`);
+          spark.style.setProperty('--spark-delay', `${Math.random() * 170}ms`);
           document.body.appendChild(spark);
           spark.addEventListener('animationend', () => spark.remove(), { once: true });
         }
@@ -589,7 +616,7 @@
         });
         morph.cancel();
         node.classList.add('is-handoff-ready');
-        addSparks(finalDestination);
+        addSparks(finalDestination, 'settle');
       }
 
       async function start(view) {
