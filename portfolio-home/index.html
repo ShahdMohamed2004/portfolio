@@ -2978,7 +2978,61 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
   html[data-theme="light"] #value .value-card p{color:var(--text-main)}
   @media (max-width:720px){#value .value-grid{grid-template-columns:1fr;gap:9px;margin-top:18px}#value .value-card{min-height:0;padding:17px 16px}}
 </style>
-<style id="multiverse-nav-style">.mv-nav{position:fixed;right:18px;bottom:18px;z-index:250;display:flex;gap:8px;padding:7px;border:1px solid rgba(232,205,145,.28);border-radius:16px;background:rgba(8,28,21,.82);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.25)}.mv-nav a{font:600 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:rgba(245,247,239,.72);padding:9px 11px;border-radius:10px;transition:.2s}.mv-nav a:hover,.mv-nav a:focus-visible{color:#f5f1e7;background:rgba(232,205,145,.16);outline:0}@media(max-width:600px){.mv-nav{right:10px;bottom:10px}.mv-nav a{font-size:9px;padding:8px 9px}}.multiverse-menu-link{display:flex!important;align-items:center;gap:10px;width:100%;padding:13px 14px!important;border:1px solid rgba(232,205,145,.34)!important;border-radius:12px;background:linear-gradient(135deg,rgba(232,205,145,.13),rgba(232,205,145,.04));color:var(--yellow)!important;font-size:1rem!important;letter-spacing:.01em!important;text-transform:none!important}.multiverse-menu-link:hover,.multiverse-menu-link:focus-visible{background:rgba(232,205,145,.19)!important;border-color:var(--yellow)!important;color:var(--chalk)!important}.multiverse-menu-link svg{width:19px;height:19px;flex:0 0 auto}</style></head>
+<style id="multiverse-nav-style">.mv-nav{position:fixed;right:18px;bottom:18px;z-index:250;display:flex;gap:8px;padding:7px;border:1px solid rgba(232,205,145,.28);border-radius:16px;background:rgba(8,28,21,.82);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.25)}.mv-nav a{font:600 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:rgba(245,247,239,.72);padding:9px 11px;border-radius:10px;transition:.2s}.mv-nav a:hover,.mv-nav a:focus-visible{color:#f5f1e7;background:rgba(232,205,145,.16);outline:0}@media(max-width:600px){.mv-nav{right:10px;bottom:10px}.mv-nav a{font-size:9px;padding:8px 9px}}.multiverse-menu-link{display:flex!important;align-items:center;gap:10px;width:100%;padding:13px 14px!important;border:1px solid rgba(232,205,145,.34)!important;border-radius:12px;background:linear-gradient(135deg,rgba(232,205,145,.13),rgba(232,205,145,.04));color:var(--yellow)!important;font-size:1rem!important;letter-spacing:.01em!important;text-transform:none!important}.multiverse-menu-link:hover,.multiverse-menu-link:focus-visible{background:rgba(232,205,145,.19)!important;border-color:var(--yellow)!important;color:var(--chalk)!important}.multiverse-menu-link svg{width:19px;height:19px;flex:0 0 auto}</style>
+<style id="mobile-navigation-responsive-fix">
+@media (max-width: 860px) {
+  .mobile-menu {
+    box-sizing: border-box !important;
+    inset-block: 0 !important;
+    inset-inline-start: 0 !important;
+    inset-inline-end: auto !important;
+    width: min(88vw, 360px) !important;
+    max-width: calc(100vw - 28px) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    padding: max(78px, calc(env(safe-area-inset-top) + 68px)) 22px max(24px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    z-index: 1001 !important;
+  }
+  html[dir="ltr"] .mobile-menu {
+    border-inline-start: 0 !important;
+    border-inline-end: 1px solid var(--line-strong) !important;
+    transform: translateX(-105%);
+    box-shadow: 18px 0 46px rgba(0,0,0,.32);
+  }
+  html[dir="rtl"] .mobile-menu {
+    inset-inline-start: auto !important;
+    inset-inline-end: 0 !important;
+    border-inline-start: 1px solid var(--line-strong) !important;
+    border-inline-end: 0 !important;
+    transform: translateX(105%);
+    box-shadow: -18px 0 46px rgba(0,0,0,.32);
+  }
+  html[dir="ltr"] .mobile-menu.open,
+  html[dir="rtl"] .mobile-menu.open { transform: translateX(0) !important; }
+  .mobile-menu > a[data-nav] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    flex: 0 0 auto;
+  }
+  .mobile-menu-close {
+    top: max(14px, env(safe-area-inset-top)) !important;
+    inset-inline-start: auto !important;
+    inset-inline-end: 16px !important;
+  }
+  .menu-backdrop { z-index: 1000 !important; }
+}
+@media (max-width: 380px) {
+  .mobile-menu { width: 90vw !important; padding-inline: 17px !important; }
+}
+</style>
+
+</head>
 <body id="artifacts-component-root-html"><nav class="mv-nav" aria-label="Multiverse navigation"><a href="../">Gateway</a></nav>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 <div class="aurora" aria-hidden="true"></div>
