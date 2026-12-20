@@ -3032,8 +3032,36 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
 }
 </style>
 
+
+<style id="top-world-switch-polish">
+#siteHeader .nav-utility > #beyondWorldTop {
+  display: inline-flex !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  color: var(--chalk-dim) !important;
+}
+#siteHeader .nav-utility > #beyondWorldTop svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+#siteHeader .nav-utility > #beyondWorldTop:hover,
+#siteHeader .nav-utility > #beyondWorldTop:focus-visible {
+  color: var(--yellow) !important;
+  border-color: var(--yellow) !important;
+  background: rgba(231,184,78,.08) !important;
+}
+@media (max-width: 1000px) {
+  #siteHeader .nav-utility > #beyondWorldTop { display: inline-flex !important; }
+}
+</style>
+
 </head>
-<body id="artifacts-component-root-html"><nav class="mv-nav" aria-label="Multiverse navigation"><a href="../">Gateway</a></nav>
+<body id="artifacts-component-root-html">
 <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 <div class="aurora" aria-hidden="true"></div>
 <div class="ambient-glow" aria-hidden="true"><span class="ambient-glow-blob ambient-glow-blob-green"></span><span class="ambient-glow-blob ambient-glow-blob-yellow"></span><span class="ambient-glow-blob ambient-glow-blob-green-soft"></span><span class="ambient-light-path"></span><span class="ambient-specular-ribbon"></span><span class="ambient-micro-reflection"></span></div>
@@ -3052,6 +3080,9 @@ html[dir="rtl"] .contact-links{justify-content:flex-start;}
       <a href="#contact" data-nav="contact">Contact</a>
     </div>
     <div class="nav-utility">
+      <a class="icon-link top-world-switch" href="../universe/" id="beyondWorldTop" aria-label="Explore The Living Universe / استكشفي العالم التفاعلي" title="Explore The Living Universe">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-32 12 12)"/><path d="M19.4 7.2h.01" stroke-width="3"/></svg>
+      </a>
       <a class="icon-link" href="#" id="portfolioLinkDesktop" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" title="Portfolio">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="3.5" y="6.5" width="17" height="13" rx="2"/><path d="M8 6.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5M3.5 11.5h17M10 11.5v1.75h4V11.5"/></svg><span class="utility-label">Portfolio</span>
       </a>
