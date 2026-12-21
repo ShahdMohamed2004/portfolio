@@ -1,0 +1,55 @@
+/* Green portfolio navigation polish, based on the supplied reference. */
+#siteHeader.glass {
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+#siteHeader.glass::after { animation: none !important; opacity: 0 !important; }
+#siteHeader.glass::before { animation: none !important; opacity: .48 !important; }
+#siteHeader.glass nav { position: relative; z-index: 9; }
+/* Keep the dimmer below the drawer; older rules gave the backdrop a higher layer. */
+#menuBackdrop { z-index: 1200 !important; }
+#mobileMenu { z-index: 1201 !important; }
+#siteHeader.glass .v3-perimeter {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 8; overflow: hidden;
+  color: #aad5b7;
+}
+html[data-theme="light"] #siteHeader.glass .v3-perimeter { color: #963e56; }
+.v3-perimeter rect { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.v3-perimeter .v3-orbit-halo { stroke-width: 3.2; opacity: .22; animation: v3-orbit 9s linear infinite; }
+.v3-perimeter .v3-orbit-core { stroke-width: 1.65; opacity: .86; animation: v3-orbit 9s linear infinite; }
+@keyframes v3-orbit { to { stroke-dashoffset: -1000; } }
+html.nav-effects-hidden .v3-perimeter rect { animation-play-state: paused !important; }
+@media (max-width: 767px) {
+  #siteHeader.glass .v3-perimeter .v3-orbit-halo { stroke-width: 2.6; opacity: .18; }
+  #siteHeader.glass .v3-perimeter .v3-orbit-core { stroke-width: 1.35; }
+}
+#siteHeader.glass #hamburgerBtn.hamburger {
+  box-sizing: border-box !important;
+  flex: 0 0 44px !important; width: 44px !important; height: 44px !important;
+  min-width: 44px !important; min-height: 44px !important;
+  padding: 0 !important; border: 1px solid #b3d0b62e !important;
+  border-radius: 14px !important;
+  background: linear-gradient(150deg,#315342,#18382b) !important;
+  color: #e4eee3 !important;
+  box-shadow: inset 0 1px #d2ead11c, 0 3px 8px #06180f40 !important;
+  align-items: center !important; justify-content: center !important;
+  transition: background .2s ease, border-color .2s ease, scale .18s cubic-bezier(.2,.8,.2,1) !important;
+}
+html[data-theme="light"] #siteHeader.glass #hamburgerBtn.hamburger {
+  background: linear-gradient(150deg,#fff8f5,#e8d3d8) !important;
+  border-color: #82455435 !important; color: #652d40 !important;
+  box-shadow: inset 0 1px #fff, 0 3px 8px #6c304219 !important;
+}
+#siteHeader.glass #hamburgerBtn svg { width: 23px !important; height: 23px !important; transform: none !important; overflow: visible !important; }
+#hamburgerBtn .menu-line { transform-origin: 12px 12px; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .15s ease; }
+#hamburgerBtn[aria-expanded="true"] .menu-line-top { transform: translateY(5.5px) rotate(45deg); transform-origin: 12px 6.5px; }
+#hamburgerBtn[aria-expanded="true"] .menu-line-mid { opacity: 0; transform: scaleX(.3); }
+#hamburgerBtn[aria-expanded="true"] .menu-line-bottom { transform: translateY(-5.5px) rotate(-45deg); transform-origin: 12px 17.5px; }
+#siteHeader.glass #hamburgerBtn.hamburger:active { scale: .95 !important; }
+#siteHeader.glass #hamburgerBtn.hamburger:focus-visible { outline: 2px solid #d7bf85 !important; outline-offset: 3px !important; }
+@media (prefers-reduced-motion: reduce) {
+  #siteHeader.glass .v3-perimeter rect { animation: none !important; }
+  #siteHeader.glass .v3-perimeter .v3-orbit-halo { display: none; }
+  #hamburgerBtn .menu-line, #siteHeader.glass #hamburgerBtn.hamburger { transition: none !important; }
+}
